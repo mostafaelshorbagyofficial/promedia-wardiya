@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="وَرْدِيَّة | WARDIYA — مقترح سلسلة وثائقية إنسانية واجتماعية أصلية من إعداد وتقديم ProMedia إلى منصة الجزيرة 360.">
+  <meta name="theme-color" content="#090D16">
+  <title>وَرْدِيَّة | WARDIYA — مقترح سلسلة وثائقية من ProMedia إلى الجزيرة 360</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- FIXED TOP NAVIGATION BAR -->
+  <header class="top-nav" id="topNav">
+    <div class="nav-inner">
+      <a href="#section-00" class="nav-brand" aria-label="وَرْدِيَّة | WARDIYA">
+        <span class="nav-logo-badge">
+          <img src="assets/logos/promedia-logo.jpeg" alt="ProMedia">
+        </span>
+        <span class="nav-title-stack">
+          <span class="nav-show-title" data-i18n="navShowTitle">وَرْدِيَّة | WARDIYA</span>
+          <span class="nav-current-label" id="navCurrentLabel">الافتتاحية السينمائية</span>
+        </span>
+      </a>
+
+      <nav class="nav-controls" aria-label="التحكم في العرض التقديمي">
+        <div class="nav-counter" aria-live="polite">
+          <span class="counter-current" id="counterCurrent">01</span>
+          <span>/</span>
+          <span id="counterTotal">14</span>
+        </div>
+
+        <button type="button" class="nav-btn" id="navPrevBtn" data-i18n-aria="navPrevBtn" aria-label="السابق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+          <span class="btn-label-desktop" data-i18n="navPrevBtn">السابق</span>
+        </button>
+
+        <button type="button" class="nav-btn" id="navNextBtn" data-i18n-aria="navNextBtn" aria-label="التالي">
+          <span class="btn-label-desktop" data-i18n="navNextBtn">التالي</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+
+        <button type="button" class="nav-btn" id="navFullscreenBtn" data-i18n-aria="navFullscreenBtn" aria-label="ملء الشاشة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span class="btn-label-desktop" data-i18n="navFullscreenBtn">ملء الشاشة</span>
+        </button>
+
+        <button type="button" class="nav-btn nav-btn-accent" id="navLangBtn" aria-label="Switch to English">EN</button>
+
+        <button type="button" class="nav-btn" id="navMenuBtn" aria-expanded="false" aria-controls="navDrawer" data-i18n-aria="navMenuBtn" aria-label="الفهرس">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span class="btn-label-desktop" data-i18n="navMenuBtn">الفهرس</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="nav-progress-track" aria-hidden="true">
+      <div class="nav-progress-bar" id="navProgressBar"></div>
+    </div>
+  </header>
+
+  <!-- SECTION NAVIGATION DRAWER -->
+  <div class="nav-drawer-backdrop" id="navDrawerBackdrop"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <div class="nav-drawer-header">
+      <h3 data-i18n="navDrawerTitle">فهرس العرض التقديمي</h3>
+      <button type="button" class="modal-close-btn" id="navDrawerCloseBtn" data-i18n-aria="navDrawerCloseAria" aria-label="إغلاق الفهرس">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <ul class="nav-drawer-list" id="navDrawerList"></ul>
+  </aside>
+
+  <main>
+    <!-- ====================================================================
+         SECTION 00 — CINEMATIC OPENING
+         ==================================================================== -->
+    <section id="section-00" class="hero-section" data-section-index="0">
+      <div class="hero-bg-media" aria-hidden="true">
+        <img src="assets/images/wardiya-ep01-baker.png" alt="">
+      </div>
+      <div class="hero-bg-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-logos-bar hero-animate">
+          <span class="hero-logo-box is-promedia">
+            <img src="assets/logos/promedia-logo.jpeg" alt="ProMedia">
+          </span>
+          <span class="hero-logo-divider" aria-hidden="true"></span>
+          <span class="hero-logo-box is-aj360">
+            <img src="assets/logos/aljazeera360-logo.webp" alt="Al Jazeera 360">
+          </span>
+        </div>
+
+        <span class="pill-badge hero-animate delay-1" data-i18n="s00Badge"></span>
+        <h1 class="hero-title hero-animate delay-2" data-i18n="s00Title"></h1>
+        <p class="hero-subtitle serif-quote hero-animate delay-2" data-i18n="s00Subtitle"></p>
+
+        <div class="hero-meta-strip hero-animate delay-3">
+          <span><span data-i18n="s00PreparedBy"></span> <strong data-i18n="s00PreparedByVal"></strong></span>
+          <span>•</span>
+          <span><span data-i18n="s00PresentedTo"></span> <strong data-i18n="s00PresentedToVal"></strong></span>
+        </div>
+
+        <p class="hero-tagline hero-animate delay-3" data-i18n="s00Tagline"></p>
+
+        <div class="hero-actions hero-animate delay-4">
+          <button type="button" class="btn-primary" id="startPresentationBtn">
+            <span data-i18n="s00StartBtn"></span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </button>
+          <button type="button" class="btn-secondary" id="exploreEpisodesBtn" data-i18n="s00ExploreEpsBtn"></button>
+        </div>
+
+        <div class="hero-quick-stats hero-animate delay-5">
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-i18n="s00Stat1Num"></span>
+            <span class="hero-stat-label" data-i18n="s00Stat1Label"></span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-i18n="s00Stat2Num"></span>
+            <span class="hero-stat-label" data-i18n="s00Stat2Label"></span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-i18n="s00Stat3Num"></span>
+            <span class="hero-stat-label" data-i18n="s00Stat3Label"></span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-i18n="s00Stat4Num"></span>
+            <span class="hero-stat-label" data-i18n="s00Stat4Label"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 01 — PROMEDIA & PARTNERSHIP
+         ==================================================================== -->
+    <section id="section-01" class="pitch-section theme-warm" data-section-index="1">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker"><span class="kicker-num">01</span><span data-i18n="s01Kicker"></span></div>
+          <h2 class="section-title" data-i18n="s01Title"></h2>
+          <p class="section-lead" data-i18n="s01Lead"></p>
+        </div>
+
+        <div class="promedia-split reveal">
+          <div class="grid-2">
+            <article class="card-light"><div class="card-icon is-blue">01</div><h3 class="card-title" data-i18n="s01Cap1Title"></h3><p class="card-text" data-i18n="s01Cap1Desc"></p></article>
+            <article class="card-light"><div class="card-icon">02</div><h3 class="card-title" data-i18n="s01Cap2Title"></h3><p class="card-text" data-i18n="s01Cap2Desc"></p></article>
+            <article class="card-light"><div class="card-icon">03</div><h3 class="card-title" data-i18n="s01Cap3Title"></h3><p class="card-text" data-i18n="s01Cap3Desc"></p></article>
+            <article class="card-light"><div class="card-icon is-blue">04</div><h3 class="card-title" data-i18n="s01Cap4Title"></h3><p class="card-text" data-i18n="s01Cap4Desc"></p></article>
+          </div>
+
+          <div class="official-quote-box">
+            <div class="official-quote-logo"><img src="assets/logos/promedia-logo.jpeg" alt="ProMedia"></div>
+            <p class="official-quote-text" data-i18n="s01OfficialQuote"></p>
+            <span class="pill-badge" data-i18n="s01Motto"></span>
+          </div>
+        </div>
+
+        <div class="partnership-banner reveal">
+          <div>
+            <h3 class="card-title" data-i18n="s01PartnerTitle"></h3>
+            <p class="card-text" data-i18n="s01PartnerDesc"></p>
+          </div>
+          <img src="assets/logos/aljazeera360-logo.webp" alt="Al Jazeera 360">
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 02 — PROMEDIA SHOWREEL & PRODUCTION ARCHIVE
+         ==================================================================== -->
+    <section id="section-02" class="pitch-section theme-cinema" data-section-index="2">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker"><span class="kicker-num">02</span><span data-i18n="s02Kicker"></span></div>
+          <h2 class="section-title" data-i18n="s02Title"></h2>
+          <p class="section-lead" data-i18n="s02Lead"></p>
+        </div>
+
+        <div class="showreel-player-shell reveal">
+          <div class="showreel-video-wrap">
+            <video id="showreelVideo" controls playsinline preload="metadata" poster="assets/images/production-bts-souq.jpeg">
+              <source src="assets/videos/promedia-showreel.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay-play" id="videoOverlayPlay">
+              <button type="button" class="play-circle-btn" id="videoOverlayBtn" data-i18n-aria="s02PlayOverlay">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              <span class="pill-badge" data-i18n="s02PlayOverlay"></span>
+            </div>
+          </div>
+
+          <div class="showreel-bar">
+            <div>
+              <strong style="display:block;color:#fff;" data-i18n="s02VideoTitle"></strong>
+              <span style="font-size:0.82rem;color:var(--ink-light-muted);" data-i18n="s02VideoMeta"></span>
+            </div>
+            <div class="showreel-bar-controls">
+              <button type="button" class="nav-btn" id="videoPlayToggle" data-i18n="s02PlayBtn"></button>
+              <button type="button" class="nav-btn" id="videoMuteToggle" data-i18n="s02MuteBtn"></button>
+              <button type="button" class="nav-btn" id="videoFsToggle" data-i18n="s02VideoFsBtn"></button>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2.5rem;margin-bottom:1.1rem;font-size:1.15rem;color:var(--ink-light);" data-i18n="s02GalleryTitle"></h3>
+        <div class="media-gallery-grid reveal">
+          <button type="button" class="media-thumb" data-lightbox-src="assets/images/production-bts-souq.jpeg" data-lightbox-caption-key="s02Img1Cap">
+            <img src="assets/images/production-bts-souq.jpeg" alt="" loading="lazy">
+            <span class="media-thumb-caption" data-i18n="s02Img1Cap"></span>
+          </button>
+          <button type="button" class="media-thumb" data-lightbox-src="assets/images/production-coastal-dhows.jpeg" data-lightbox-caption-key="s02Img2Cap">
+            <img src="assets/images/production-coastal-dhows.jpeg" alt="" loading="lazy">
+            <span class="media-thumb-caption" data-i18n="s02Img2Cap"></span>
+          </button>
+          <button type="button" class="media-thumb" data-lightbox-src="assets/images/production-desert-caravan.jpeg" data-lightbox-caption-key="s02Img3Cap">
+            <img src="assets/images/production-desert-caravan.jpeg" alt="" loading="lazy">
+            <span class="media-thumb-caption" data-i18n="s02Img3Cap"></span>
+          </button>
+          <button type="button" class="media-thumb" data-lightbox-src="assets/images/production-historic-souq.jpeg" data-lightbox-caption-key="s02Img4Cap">
+            <img src="assets/images/production-historic-souq.jpeg" alt="" loading="lazy">
+            <span class="media-thumb-caption" data-i18n="s02Img4Cap"></span>
+          </button>
+          <button type="button" class="media-thumb" data-lightbox-src="assets/images/production-mountain-village.jpeg" data-lightbox-caption-key="s02Img5Cap">
+            <img src="assets/images/production-mountain-village.jpeg" alt="" loading="lazy">
+            <span class="media-thumb-caption" data-i18n="s02Img5Cap"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 03 — CONCEPT & EXECUTIVE SUMMARY (WITH PHOTO SPREAD)
+         ==================================================================== -->
+    <section id="section-03" class="pitch-section theme-warm" data-section-index="3">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker"><span class="kicker-num">03</span><span data-i18n="s03Kicker"></span></div>
+          <h2 class="section-title" data-i18n="s03Title"></h2>
+          <p class="section-lead" data-i18n="s03Lead"></p>
+        </div>
+
+        <div class="grid-2 reveal">
+          <article class="card-light">
+            <p class="card-text" style="font-size:1.05rem;" data-i18n="s03Body1"></p>
+            <p class="card-text" style="font-size:1.05rem;margin-top:1rem;" data-i18n="s03Body2"></p>
+          </article>
+          <article class="official-quote-box" style="justify-content:center;">
+            <span class="pill-badge" data-i18n="s03QuestionLbl"></span>
+            <p class="serif-quote" style="font-size:clamp(1.45rem,2.6vw,2rem);font-weight:700;color:#fff;margin-top:0.75rem;" data-i18n="s03Question"></p>
+          </article>
+        </div>
+
+        <!-- 2-Up Documentary Photo Spread -->
+        <div class="editorial-photo-spread reveal">
+          <button type="button" class="editorial-photo-card" data-lightbox-src="assets/images/wardiya-ep01-baker.png" data-lightbox-caption-key="s03Spread1Sub">
+            <img src="assets/images/wardiya-ep01-baker.png" alt="" loading="lazy">
+            <div class="editorial-photo-caption">
+              <strong data-i18n="s03Spread1Title"></strong>
+              <span data-i18n="s03Spread1Sub"></span>
+            </div>
+          </button>
+          <button type="button" class="editorial-photo-card" data-lightbox-src="assets/images/wardiya-ep04-cleaner.jpg" data-lightbox-caption-key="s03Spread2Sub">
+            <img src="assets/images/wardiya-ep04-cleaner.jpg" alt="" loading="lazy">
+            <div class="editorial-photo-caption">
+              <strong data-i18n="s03Spread2Title"></strong>
+              <span data-i18n="s03Spread2Sub"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 04 — FORMAT IDENTITY & SPECS
+         ==================================================================== -->
+    <section id="section-04" class="pitch-section theme-deep-blue" data-section-index="4">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker"><span class="kicker-num">04</span><span data-i18n="s04Kicker"></span></div>
+          <h2 class="section-title" data-i18n="s04Title"></h2>
+          <p class="section-lead" data-i18n="s04Lead"></p>
+        </div>
+
+        <div class="grid-3 reveal">
+          <article class="card-dark"><span class="pill-badge" data-i18n="s04Spec1Lbl"></span><h3 class="card-title" style="margin-top:0.9rem;" data-i18n="s04Spec1Val"></h3></article>
+          <article class="card-dark"><span class="pill-badge" data-i18n="s04Spec2Lbl"></span><h3 class="card-title" style="margin-top:0.9rem;" data-i18n="s04Spec2Val"></h3></article>
+          <article class="card-dark"><span class="pill-badge" data-i18n="s04Spec3Lbl"></span><h3 class="card-title" style="margin-top:0.9rem;" data-i18n="s04Spec3Val"></h3></article>
+          <article class="card-dark"><span class="pill-badge" data-i18n="s04Spec4Lbl"></span><h3 class="card-title" style="margin-top:0.9rem;" data-i18n="s04Spec4Val"></h3></article>
+          <article class="card-dark"><span class="pill-badge" data-i18n="s04Spec5Lbl"></span><h3 class="card-title" style="margin-top:0.9rem;" data-i18n="s04Spec5Val"></h3></article>
+          <article class="card-dark"><span class="pill-badge" data-i18n="s04Spec6Lbl"></span><h3 class="card-title" style="margin-top:0.9rem;" data-i18n="s04Spec6Val"></h3></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 05 — EDITORIAL & NARRATIVE TREATMENT (5-STAGE TIMELINE + 3-UP PHOTOS)
+         ==================================================================== -->
+    <section id="section-05" class="pitch-section theme-sand" data-section-index="5">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker"><span class="kicker-num">05</span><span data-i18n="s05Kicker"></span></div>
+          <h2 class="section-title" data-i18n="s05Title"></h2>
+          <p class="section-lead" data-i18n="s05Lead"></p>
+        </div>
+
+        <p style="font-size:0.92rem;color:var(--ink-muted);margin-bottom:1rem;" data-i18n="s05TimelineHint"></p>
+
+        <div class="timeline-shell reveal">
+          <div class="timeline-tabs" id="timelineTabs" role="tablist" style="grid-template-columns: repeat(5, minmax(0, 1fr));"></div>
+          <div class="timeline-detail-panel">
+            <div class="timeline-detail-badge">
+              <span class="timeline-detail-num" id="timelineDetailNum">01</span>
+              <span class="timeline-detail-time" id="timelineDetailTime"></span>
+            </div>
+            <div>
+              <h3 class="timeline-detail-title" id="timelineDetailTitle"></h3>
+              <p class="timeline-detail-desc" id="timelineDetailDesc"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Up Documentary Photo Spread -->
+        <div class="editorial-photo-spread is-three reveal">
+          <button type="button" class="editorial-photo-card" data-lightbox-src="assets/images/wardiya-ep03-nurse.jpg" data-lightbox-caption-key="s05Spread1Sub">
+            <img src="assets/images/wardiya-ep03-nurse.jpg" alt="" loading="lazy">
+            <div class="editorial-photo-caption"><strong data-i18n="s05Spread1Title"></strong><span data-i18n="s05Spread1Sub"></span></div>
+          </button>
+          <button type="button" class="editorial-photo-card" data-lightbox-src="assets/images/wardiya-ep05-craftsman.jpg" data-lightbox-caption-key="s05Spread2Sub">
+            <img src="assets/images/wardiya-ep05-craftsman.jpg" alt="" loading="lazy">
+            <div class="editorial-photo-caption"><strong data-i18n="s05Spread2Title"></strong><span data-i18n="s05Spread2Sub"></span></div>
+          </button>
+          <button type="button" class="editorial-photo-card" data-lightbox-src="assets/images/wardiya-ep07-farmer.jpg" data-lightbox-caption-key="s05Spread3Sub">
+            <img src="assets/images/wardiya-ep07-farmer.jpg" alt="" loading="lazy">
+            <div class="editorial-photo-caption"><strong data-i18n="s05Spread3Title"></strong><span data-i18n="s05Spread3Sub"></span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 06 — VISUAL WORLD & DOCUMENTARY LOOKBOOK
+         ==================================================================== -->
+    <section id="section-06" class="pitch-section theme-cinema" data-section-index="6">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker"><span class="kicker-num">06</span><span data-i18n="s06Kicker"></span></div>
+          <h2 class="section-title" data-i18n="s06Title"></h2>
+          <p class="section-lead" data-i18n="s06Lead"></p>
+        </div>
+
+        <div class="visual-world-grid reveal">
+          <button type="button" class="visual-world-item is-featured" data-lightbox-src="assets/images/wardiya-ep01-baker.png" data-lightbox-caption-key="s06Img1Sub">
+            <img src="assets/images/wardiya-ep01-baker.png" alt="" loading="lazy">
+            <div class="editorial-photo-caption"><strong data-i18n="s06Img1Title"></strong><span data-i18n="s06Img1Sub"></span></div>
+          </button>
+          <button type="button" class="visual-world-item" data-lightbox-src="assets/images/wardiya-ep03-nurse.jpg" data-lightbox-caption-key="s06Img2Sub">
+            <img src="assets/images/wardiya-ep03-nurse.jpg" alt="" loading="lazy">
+            <div class="editorial-photo-caption"><strong data-i18n="s06Img2Title"></strong><span data-i18n="s06Img2Sub"></span></div>
+          </button>
+          <button type="button" class="visual-world-item" data-lightbox-src="assets/images/wardiya-ep10-security.jpg" data-lightbox-caption-key="s06Img3Sub">
+            <img src="assets/images/wardiya-ep10-security.jpg" alt="" loading="lazy">
+            <div class="editorial-photo-caption"><strong data-i18n="s06Img3Title"></strong><span data-i18n="s06Img3Sub"></span></div>
+          </button>
+          <button type="button" class="visual-world-item" data-lightbox-src="assets/images/wardiya-ep08-rescue.jpg" data-lightbox-caption-key="s06Img4Sub">
+            <img src="assets/images/wardiya-ep08-rescue.jpg" alt="" loading="lazy">
+            <div class="editorial-photo-caption"><strong data-i18n="s06Img4Title"></strong><span data-i18n="s06Img4Sub"></span></div>
+          </button>
+          <button type="button" class="visual-world-item" data-lightbox-src="assets/images/wardiya-ep11-underground.jpg" data-lightbox-caption-key="s06Img5Sub">
+            <img src="assets/images/wardiya-ep11-underground.jpg" alt="" loading="lazy">
+            <div class="editorial-photo-caption"><strong data-i18n="s06Img5Title"></strong><span data-i18n="s06Img5Sub"></span></div>
+          </button>
+          <button type="button" class="visual-world-item is-featured" data-lightbox-src="assets/images/wardiya-ep13-city-dawn.jpg" data-lightbox-caption-key="s06Img6Sub">
+            <img src="assets/images/wardiya-ep13-city-dawn.jpg" alt="" loading="lazy">
+            <div class="editorial-photo-caption"><strong data-i18n="s06Img6Title"></strong><span data-i18n="s06Img6Sub"></span></div>
+          </button>
+        </div>
+
+        <p class="visual-world-disclaimer reveal" data-i18n="s06Disclaimer"></p>
+
+        <div class="grid-3 reveal" style="margin-top:2.25rem;">
+          <article class="card-dark"><div class="card-icon">01</div><h3 class="card-title" data-i18n="s06V1Title"></h3><p class="card-text" data-i18n="s06V1Desc"></p></article>
+          <article class="card-dark"><div class="card-icon">02</div><h3 class="card-title" data-i18n="s06V2Title"></h3><p class="card-text" data-i18n="s06V2Desc"></p></article>
+          <article class="card-dark"><div class="card-icon">03</div><h3 class="card-title" data-i18n="s06V3Title"></h3><p class="card-text" data-i18n="s06V3Desc"></p></article>
+          <article class="card-dark"><div class="card-icon">04</div><h3 class="card-title" data-i18n="s06V4Title"></h3><p class="card-text" data-i18n="s06V4Desc"></p></article>
+          <article class="card-dark" style="grid-column: span 2;"><div class="card-icon">05</div><h3 class="card-title" data-i18n="s06V5Title"></h3><p class="card-text" data-i18n="s06V5Desc"></p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 07 — SEASON ONE: 13 PHOTO-BACKED EPISODES EXPLORER
+         ==================================================================== -->
+    <section id="section-07" class="pitch-section theme-warm" data-section-index="7">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker"><span class="kicker-num">07</span><span data-i18n="s07Kicker"></span></div>
+          <h2 class="section-title" data-i18n="s07Title"></h2>
+          <p class="section-lead" data-i18n="s07Lead"></p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="تصفية الحلقات">
+          <button type="button" class="filter-pill is-active" data-ep-filter="all" data-i18n="s07FilterAll"></button>
+          <button type="button" class="filter-pill" data-ep-filter="dawn" data-i18n="s07FilterDawn"></button>
+          <button type="button" class="filter-pill" data-ep-filter="night" data-i18n="s07FilterNight"></button>
+          <button type="button" class="filter-pill" data-ep-filter="craft" data-i18n="s07FilterCraft"></button>
+        </div>
+
+        <div class="episodes-grid reveal" id="episodesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 08 — VISUAL & SONIC IDENTITY
+         ==================================================================== -->
+    <section id="section-08" class="pitch-section theme-cinema-alt" data-section-index="8">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker"><span class="kicker-num">08</span><span data-i18n="s08Kicker"></span></div>
+          <h2 class="section-title" data-i18n="s08Title"></h2>
+          <p class="section-lead" data-i18n="s08Lead"></p>
+        </div>
+
+        <div class="palette-swatches reveal" style="grid-template-columns: repeat(5, minmax(0, 1fr));">
+          <div class="swatch-card"><div class="swatch-color" style="background:#090D16;"></div><div class="swatch-info"><strong data-i18n="s08Swatch1Name"></strong><span>#090D16</span><small data-i18n="s08Swatch1Role"></small></div></div>
+          <div class="swatch-card"><div class="swatch-color" style="background:#1E3356;"></div><div class="swatch-info"><strong data-i18n="s08Swatch2Name"></strong><span>#1E3356</span><small data-i18n="s08Swatch2Role"></small></div></div>
+          <div class="swatch-card"><div class="swatch-color" style="background:#E87A1E;"></div><div class="swatch-info"><strong data-i18n="s08Swatch3Name"></strong><span>#E87A1E</span><small data-i18n="s08Swatch3Role"></small></div></div>
+          <div class="swatch-card"><div class="swatch-color" style="background:#F59E3D;"></div><div class="swatch-info"><strong data-i18n="s08Swatch4Name"></strong><span>#F59E3D</span><small data-i18n="s08Swatch4Role"></small></div></div>
+          <div class="swatch-card"><div class="swatch-color" style="background:#FBF7F0;"></div><div class="swatch-info"><strong data-i18n="s08Swatch5Name"></strong><span>#FBF7F0</span><small data-i18n="s08Swatch5Role"></small></div></div>
+        </div>
+
+        <div class="card-dark reveal" style="margin-top:2rem;">
+          <h3 class="card-title" style="margin-bottom:1rem;" data-i18n="s08AudioTitle"></h3>
+          <div class="grid-3">
+            <p class="card-text" data-i18n="s08Audio1"></p>
+            <p class="card-text" data-i18n="s08Audio2"></p>
+            <p class="card-text" data-i18n="s08Audio3"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 09 — EDITORIAL & PRODUCTION STANDARDS
+         ==================================================================== -->
+    <section id="section-09" class="pitch-section theme-white" data-section-index="9">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker"><span class="kicker-num">09</span><span data-i18n="s09Kicker"></span></div>
+          <h2 class="section-title" data-i18n="s09Title"></h2>
+          <p class="section-lead" data-i18n="s09Lead"></p>
+        </div>
+
+        <div class="standards-grid reveal">
+          <div class="standard-item"><span class="standard-num">01</span><div><h3 class="card-title" data-i18n="s09S1Title"></h3><p class="card-text" data-i18n="s09S1Desc"></p></div></div>
+          <div class="standard-item"><span class="standard-num">02</span><div><h3 class="card-title" data-i18n="s09S2Title"></h3><p class="card-text" data-i18n="s09S2Desc"></p></div></div>
+          <div class="standard-item"><span class="standard-num">03</span><div><h3 class="card-title" data-i18n="s09S3Title"></h3><p class="card-text" data-i18n="s09S3Desc"></p></div></div>
+          <div class="standard-item"><span class="standard-num">04</span><div><h3 class="card-title" data-i18n="s09S4Title"></h3><p class="card-text" data-i18n="s09S4Desc"></p></div></div>
+          <div class="standard-item"><span class="standard-num">05</span><div><h3 class="card-title" data-i18n="s09S5Title"></h3><p class="card-text" data-i18n="s09S5Desc"></p></div></div>
+          <div class="standard-item"><span class="standard-num">06</span><div><h3 class="card-title" data-i18n="s09S6Title"></h3><p class="card-text" data-i18n="s09S6Desc"></p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 10 — VALUE ADDED FOR AL JAZEERA 360
+         ==================================================================== -->
+    <section id="section-10" class="pitch-section theme-deep-blue" data-section-index="10">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker"><span class="kicker-num">10</span><span data-i18n="s10Kicker"></span></div>
+          <h2 class="section-title" data-i18n="s10Title"></h2>
+          <p class="section-lead" data-i18n="s10Lead"></p>
+        </div>
+
+        <div class="grid-3 reveal">
+          <article class="card-dark"><div class="card-icon">01</div><h3 class="card-title" data-i18n="s10P1Title"></h3><p class="card-text" data-i18n="s10P1Desc"></p></article>
+          <article class="card-dark"><div class="card-icon">02</div><h3 class="card-title" data-i18n="s10P2Title"></h3><p class="card-text" data-i18n="s10P2Desc"></p></article>
+          <article class="card-dark"><div class="card-icon">03</div><h3 class="card-title" data-i18n="s10P3Title"></h3><p class="card-text" data-i18n="s10P3Desc"></p></article>
+        </div>
+
+        <div class="dual-track-box reveal">
+          <div class="track-card">
+            <span class="pill-badge" style="margin-bottom:0.85rem;" data-i18n="s10Track1Badge"></span>
+            <h3 class="card-title" style="font-size:1.25rem;" data-i18n="s10Track1Title"></h3>
+            <p class="card-text" data-i18n="s10Track1Desc"></p>
+          </div>
+          <div class="track-card is-secondary">
+            <span class="pill-badge" style="margin-bottom:0.85rem;" data-i18n="s10Track2Badge"></span>
+            <h3 class="card-title" style="font-size:1.25rem;" data-i18n="s10Track2Title"></h3>
+            <p class="card-text" data-i18n="s10Track2Desc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 11 — FUTURE EXPANSION
+         ==================================================================== -->
+    <section id="section-11" class="pitch-section theme-warm" data-section-index="11">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker"><span class="kicker-num">11</span><span data-i18n="s11Kicker"></span></div>
+          <h2 class="section-title" data-i18n="s11Title"></h2>
+          <p class="section-lead" data-i18n="s11Lead"></p>
+        </div>
+
+        <div class="grid-2 reveal">
+          <article class="card-light season-card"><span class="season-num"><span data-i18n="s11SeasonPrefix"></span> 02</span><h3 class="card-title" data-i18n="s11S1Title"></h3><p class="card-text" data-i18n="s11S1Desc"></p></article>
+          <article class="card-light season-card"><span class="season-num"><span data-i18n="s11SeasonPrefix"></span> 03</span><h3 class="card-title" data-i18n="s11S2Title"></h3><p class="card-text" data-i18n="s11S2Desc"></p></article>
+          <article class="card-light season-card"><span class="season-num"><span data-i18n="s11SeasonPrefix"></span> 04</span><h3 class="card-title" data-i18n="s11S3Title"></h3><p class="card-text" data-i18n="s11S3Desc"></p></article>
+          <article class="card-light season-card"><span class="season-num"><span data-i18n="s11SeasonPrefix"></span> 05</span><h3 class="card-title" data-i18n="s11S4Title"></h3><p class="card-text" data-i18n="s11S4Desc"></p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 12 — PRODUCTION PARTNER: PROMEDIA
+         ==================================================================== -->
+    <section id="section-12" class="pitch-section theme-sand" data-section-index="12">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker"><span class="kicker-num">12</span><span data-i18n="s12Kicker"></span></div>
+          <h2 class="section-title" data-i18n="s12Title"></h2>
+          <p class="section-lead" data-i18n="s12Lead"></p>
+        </div>
+
+        <div class="promedia-split reveal">
+          <div class="official-quote-box">
+            <div class="official-quote-logo"><img src="assets/logos/promedia-logo.jpeg" alt="ProMedia"></div>
+            <p class="official-quote-text" data-i18n="s01OfficialQuote"></p>
+            <span class="pill-badge" data-i18n="s01Motto"></span>
+          </div>
+
+          <div class="grid-2">
+            <article class="card-light"><div class="card-icon is-blue">01</div><h3 class="card-title" data-i18n="s12Role1Title"></h3><p class="card-text" data-i18n="s12Role1Desc"></p></article>
+            <article class="card-light"><div class="card-icon">02</div><h3 class="card-title" data-i18n="s12Role2Title"></h3><p class="card-text" data-i18n="s12Role2Desc"></p></article>
+            <article class="card-light"><div class="card-icon">03</div><h3 class="card-title" data-i18n="s12Role3Title"></h3><p class="card-text" data-i18n="s12Role3Desc"></p></article>
+            <article class="card-light"><div class="card-icon is-blue">04</div><h3 class="card-title" data-i18n="s12Role4Title"></h3><p class="card-text" data-i18n="s12Role4Desc"></p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 13 — CINEMATIC CLOSING
+         ==================================================================== -->
+    <section id="section-13" class="pitch-section closing-section" data-section-index="13">
+      <div class="container closing-inner reveal">
+        <div class="hero-logos-bar">
+          <span class="hero-logo-box is-promedia"><img src="assets/logos/promedia-logo.jpeg" alt="ProMedia"></span>
+          <span class="hero-logo-divider" aria-hidden="true"></span>
+          <span class="hero-logo-box is-aj360"><img src="assets/logos/aljazeera360-logo.webp" alt="Al Jazeera 360"></span>
+        </div>
+
+        <span class="pill-badge" data-i18n="s13Badge"></span>
+        <blockquote class="closing-statement serif-quote" data-i18n="s13QuoteMain"></blockquote>
+        <p class="closing-substatement" data-i18n="s13QuoteSub"></p>
+        <div class="closing-divider" aria-hidden="true"></div>
+
+        <div class="closing-credits">
+          <span><span data-i18n="s13ProposedForLbl"></span> <strong data-i18n="s13ProposedForVal"></strong></span>
+          <span>•</span>
+          <span><span data-i18n="s13PresentedByLbl"></span> <strong data-i18n="s13PresentedByVal"></strong></span>
+        </div>
+
+        <button type="button" class="btn-primary" id="restartPresentationBtn" data-i18n="s13RestartBtn"></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" data-i18n="footerCopy"></div>
+  </footer>
+
+  <!-- EPISODE DETAIL MODAL -->
+  <div class="modal-backdrop" id="episodeModalBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="epModalTitle">
+    <div class="episode-modal">
+      <div class="ep-modal-header">
+        <div>
+          <div class="ep-modal-meta">
+            <span class="pill-badge" id="epModalNum"></span>
+            <span style="font-size:0.82rem;color:var(--ink-light-muted);" id="epModalShift"></span>
+          </div>
+          <h3 class="ep-modal-title" id="epModalTitle"></h3>
+          <div class="ep-modal-subtitle" id="epModalSubtitle"></div>
+        </div>
+        <button type="button" class="modal-close-btn" id="epModalCloseBtn" data-i18n-aria="modalCloseAria">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="ep-modal-banner">
+        <img id="epModalBannerImg" src="" alt="">
+        <span class="ep-modal-banner-note" data-i18n="modalBannerNote"></span>
+      </div>
+
+      <div class="ep-modal-body">
+        <div class="ep-detail-block is-highlight">
+          <span class="ep-detail-label" data-i18n="modalQuestionLbl"></span>
+          <p class="ep-detail-text serif-quote" style="font-size:1.12rem;font-weight:700;color:var(--ink-dark);" id="epModalQuestion"></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="ep-detail-block">
+            <span class="ep-detail-label" data-i18n="modalStoryLbl"></span>
+            <p class="ep-detail-text" id="epModalStory"></p>
+          </div>
+          <div class="ep-detail-block">
+            <span class="ep-detail-label" data-i18n="modalVisionLbl"></span>
+            <p class="ep-detail-text" id="epModalVision"></p>
+          </div>
+        </div>
+
+        <div class="ep-detail-block">
+          <span class="ep-detail-label" data-i18n="modalSequenceLbl"></span>
+          <ul class="ep-sequence-list" id="epModalSequence"></ul>
+        </div>
+      </div>
+
+      <div class="ep-modal-footer">
+        <button type="button" class="ep-nav-btn" id="epModalPrevBtn" data-i18n="modalPrevEp"></button>
+        <button type="button" class="ep-nav-btn" id="epModalNextBtn" data-i18n="modalNextEp"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div class="lightbox-backdrop" id="lightboxBackdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="إغلاق الصورة">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="lightbox-frame">
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="js/episodes-data.js"></script>
+  <script src="js/language.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/lightbox.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
